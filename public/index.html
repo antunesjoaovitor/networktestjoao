@@ -1,0 +1,136 @@
+t<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>João Vitor — Network Tester & Portfolio</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">João Vitor — <span>Network Tester</span></div>
+    <nav>
+      <a href="#about">Sobre</a>
+      <a href="#tools">Ferramentas</a>
+      <a href="#contact">Contatos</a>
+    </nav>
+  </header>
+
+  <main class="main">
+
+    <section id="about" class="card hero">
+      <div class="profile">
+        <img src="profile-placeholder.png" alt="Foto de João" class="avatar" />
+        <div class="meta">
+          <h1>João Vitor Antunes de Oliveira</h1>
+          <p class="role">Analista Jr de Suporte Computacional — Dazsoft</p>
+          <p class="location">Jundiaí, São Paulo, Brasil</p>
+          <div class="badges">
+            <span>Fluente: Inglês</span>
+            <span>Estudando: Ciências da Computação</span>
+            <span>Técnico em TI</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="bio">
+        Olá, sou João Vitor — apaixonado por redes e infraestrutura. Trabalho com suporte computacional,
+        integração de sistemas e investigação de tráfego (Wireshark). Sempre buscando novos desafios e
+        aprendizado constante para entregar o melhor resultado.
+      </p>
+    </section>
+
+
+    <section id="tools" class="card tools">
+      <h2>Ferramentas de Rede</h2>
+
+      <div class="controls">
+        <div class="form">
+          <label>Ação</label>
+          <select id="action">
+            <option value="ping">Ping</option>
+            <option value="traceroute">Traceroute</option>
+            <option value="nslookup">DNS (nslookup)</option>
+            <option value="nc">Testar Porta (nc)</option>
+          </select>
+
+          <label>IP / Host</label>
+          <input id="target" placeholder="Ex: 8.8.8.8 ou example.com" />
+
+          <div class="row">
+            <div class="col">
+              <label>Pacotes</label>
+              <input id="count" type="number" value="4" min="1" max="50" />
+            </div>
+            <div class="col" id="port-col" style="display:none">
+              <label>Porta</label>
+              <input id="port" type="number" placeholder="Ex: 80" />
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="runBtn" class="btn primary">Executar</button>
+            <button id="clearBtn" class="btn ghost">Limpar</button>
+          </div>
+        </div>
+
+        <div class="output">
+          <div class="metrics">
+            <div class="metric">
+              <div id="rttAvg" class="value">—</div>
+            </div>
+            <div class="metric">
+              <div class="label">Pacotes Perdidos</div>
+              <div id="lostPack" class="value">—</div>
+            </div>
+            <div class="metric">
+              <div class="label">Status</div>   
+              <div id="status" class="value">Pronto</div>
+            </div>
+          </div>
+
+          <div class="chart-wrap">
+            <canvas id="pingChart"></canvas>
+          </div>
+
+          <pre id="output" class="terminal">Resultado aparecerá aqui...</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="card contact">
+      <h2>Contatos</h2>
+      <p class="contact-text">Links abaixo são placeholders — substitua pelos seus links reais quando quiser.</p>
+
+      <div class="links">
+        <a href="https://www.linkedin.com" target="_blank" class="link-card">
+          <img src="icons/linkedin.svg" alt="LinkedIn" /> LinkedIn
+        </a>
+        <a href="https://wa.me/5500000000000" target="_blank" class="link-card">
+          <img src="icons/whatsapp.svg" alt="WhatsApp" /> WhatsApp
+        </a>
+        <a href="https://www.instagram.com" target="_blank" class="link-card">
+          <img src="icons/instagram.svg" alt="Instagram" /> Instagram
+        </a>
+      </div>
+
+      <div class="download">
+        <button id="downloadReport" class="btn">Exportar último teste (TXT)</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Feito por João • <small>Painel local para testes e portfólio</small></span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
