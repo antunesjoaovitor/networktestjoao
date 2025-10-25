@@ -50,7 +50,7 @@ function extractTimes(stdout) {
   const times = [];
   let m;
   
-  // ✅ CORREÇÃO: Reset da regex
+
   re.lastIndex = 0;
   
   while ((m = re.exec(stdout)) !== null) {
@@ -62,7 +62,7 @@ function extractTimes(stdout) {
 
 function extractPacketLoss(stdout) {
   const lossRe = /(\d+)% packet loss|, (\d+)% packet loss/gi;
-  // ✅ CORREÇÃO: Reset da regex
+
   lossRe.lastIndex = 0;
   const m = lossRe.exec(stdout);
   
@@ -120,7 +120,6 @@ document.addEventListener('DOMContentLoaded', () => {
       return; 
     }
 
-    // ✅ CORREÇÃO: Feedback específico para cada comando
     if (a === 'traceroute') {
       output.textContent = 'Executando traceroute (pode levar até 1 minuto)...\n';
     } else if (a === 'nslookup') {
@@ -153,7 +152,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      // ✅ CORREÇÃO: Construir output completo
+
       latestOutput = '';
       if (data.stdout) latestOutput += data.stdout;
       if (data.stderr) latestOutput += '\nSTDERR:\n' + data.stderr;
@@ -165,7 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
       
       output.textContent = latestOutput;
 
-      // ✅ CORREÇÃO: Processar apenas para ping
+
       if (a === 'ping') {
         const times = extractTimes(data.stdout || '');
         
@@ -184,7 +183,7 @@ document.addEventListener('DOMContentLoaded', () => {
           lostPack.textContent = '—';
         }
       } else {
-        // Reset para outros comandos
+
         rttAvg.textContent = '—';
         lostPack.textContent = '—';
         resetChart();
@@ -213,7 +212,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   runSeqBtn.addEventListener('click', async () => {
-    // ✅ CORREÇÃO: Desabilitar botão durante execução
+
     runSeqBtn.disabled = true;
     const originalText = runSeqBtn.textContent;
     runSeqBtn.textContent = 'Executando...';
@@ -226,7 +225,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
     } finally {
-      // ✅ CORREÇÃO: Reativar botão mesmo com erro
+
       runSeqBtn.disabled = false;
       runSeqBtn.textContent = originalText;
     }
@@ -249,7 +248,6 @@ document.addEventListener('DOMContentLoaded', () => {
     URL.revokeObjectURL(url);
   });
 
-  // ✅ CORREÇÃO: Suporte a tecla Enter
   target.addEventListener('keypress', (e) => {
     if (e.key === 'Enter') {
       doRun();

@@ -27,7 +27,7 @@ app.post('/run', (req, res) => {
 
   let cmd = action;
   let args = [];
-  let responded = false; // ✅ CORREÇÃO: Evitar múltiplas respostas
+  let responded = false;
 
   const countFlag = process.platform === 'win32' ? '-n' : '-c';
 
@@ -44,13 +44,13 @@ app.post('/run', (req, res) => {
       cmd = 'traceroute';
       args = [target];
     }
-    // ✅ CORREÇÃO: Timeout aumentado para traceroute
-    killTimeoutMs = 60000; // 60 segundos
+
+    killTimeoutMs = 60000;
   } else if (action === 'nslookup') {
     cmd = 'nslookup';
-    // ✅ CORREÇÃO: Usar DNS público no Windows
+
     if (process.platform === 'win32') {
-      args = [target, '8.8.8.8']; // Google DNS
+      args = [target, '8.8.8.8']; 
     } else {
       args = [target];
     }
@@ -82,7 +82,7 @@ app.post('/run', (req, res) => {
         child.kill(); 
         console.log(`Comando ${cmd} interrompido por timeout`);
         
-        // ✅ CORREÇÃO: Garantir apenas uma resposta
+ 
         if (!responded) {
           responded = true;
           res.json({ 
@@ -101,7 +101,7 @@ app.post('/run', (req, res) => {
 
     child.on('error', (err) => {
       clearTimeout(timer);
-      // ✅ CORREÇÃO: Garantir apenas uma resposta
+   
       if (!responded) {
         responded = true;
         res.status(500).json({ error: 'Erro ao iniciar comando', details: String(err) });
@@ -110,7 +110,7 @@ app.post('/run', (req, res) => {
 
     child.on('close', (code, signal) => {
       clearTimeout(timer);
-      // ✅ CORREÇÃO: Garantir apenas uma resposta
+
       if (!responded) {
         responded = true;
         res.json({ 
