@@ -50,7 +50,6 @@ function extractTimes(stdout) {
   const times = [];
   let m;
   
-
   re.lastIndex = 0;
   
   while ((m = re.exec(stdout)) !== null) {
@@ -62,7 +61,6 @@ function extractTimes(stdout) {
 
 function extractPacketLoss(stdout) {
   const lossRe = /(\d+)% packet loss|, (\d+)% packet loss/gi;
-
   lossRe.lastIndex = 0;
   const m = lossRe.exec(stdout);
   
@@ -152,7 +150,6 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-
       latestOutput = '';
       if (data.stdout) latestOutput += data.stdout;
       if (data.stderr) latestOutput += '\nSTDERR:\n' + data.stderr;
@@ -163,7 +160,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       
       output.textContent = latestOutput;
-
 
       if (a === 'ping') {
         const times = extractTimes(data.stdout || '');
@@ -183,7 +179,6 @@ document.addEventListener('DOMContentLoaded', () => {
           lostPack.textContent = '—';
         }
       } else {
-
         rttAvg.textContent = '—';
         lostPack.textContent = '—';
         resetChart();
@@ -212,7 +207,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   runSeqBtn.addEventListener('click', async () => {
-
     runSeqBtn.disabled = true;
     const originalText = runSeqBtn.textContent;
     runSeqBtn.textContent = 'Executando...';
@@ -225,7 +219,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
     } finally {
-
       runSeqBtn.disabled = false;
       runSeqBtn.textContent = originalText;
     }

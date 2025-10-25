@@ -110,7 +110,6 @@ app.post('/run', (req, res) => {
 
     child.on('close', (code, signal) => {
       clearTimeout(timer);
-
       if (!responded) {
         responded = true;
         res.json({ 
